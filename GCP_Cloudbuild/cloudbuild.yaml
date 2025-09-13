@@ -1,0 +1,25 @@
+steps:
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/[GCP project name]/[GCP Cloud Run Container Name]:latest'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/[GCP project name]/[GCP Cloud Run Container Name]:latest']
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - '[GCP Cloud Run Container Name]'
+      - '--image=gcr.io/[GCP project name]/[GCP Cloud Run Container Name]:latest'
+      - '--region=[GCP Region, i.e. us-west1]'
+
+images: 
+  - 'gcr.io/[GCP project name]/[GCP Cloud Run Container Name]:latest'
+options:
+  logging: CLOUD_LOGGING_ONLY
